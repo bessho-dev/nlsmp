@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Logic SMP - Team & Player List</title>
+    <style>
+        :root {
+            --bg-color: #0d1b2a;
+            --card-bg: #1b263b;
+            --accent-primary: #00b4d8;
+            --accent-secondary: #90e0ef;
+            --text-main: #e0e1dd;
+            --text-muted: #a5a5a5;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(0, 180, 216, 0.3));
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            border-left: 5px solid var(--accent-primary);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            color: var(--accent-secondary);
+        }
+
+        /* チーム一覧のグリッド */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .team-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(0, 180, 216, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .team-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.7rem;
+            background: var(--accent-primary);
+            color: var(--bg-color);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .team-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* ユーザー一覧のリスト */
+        .user-list {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .user-item:last-child {
+            border-bottom: none;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #415a77, #778da9);
+            border-radius: 10px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .user-info {
+            flex-grow: 1;
+        }
+
+        .user-name {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #2ecc71;
+            border-radius: 50%;
+            margin-left: 10px;
+            box-shadow: 0 0 5px #2ecc71;
+        }
+
+        .user-meta {
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+            margin-top: 2px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-primary);
+            padding: 5px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--accent-primary);
+            color: var(--bg-color);
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            padding-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>No Logic SMP</h1>
+        <p>理屈抜きの自由を。NL SMP 公式ポータル</p>
+    </header>
+
+    <div class="container">
+        
+        <section>
+            <h2>チーム一覧</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <span class="team-tag">Lua</span>
+                    <div class="team-name">Lukaduo V3</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">
+                        多分一番強い。V1は果たしてどこに...
+                    </p>
+                    <div style="margin-top: 15px; font-size: 0.8rem;">メンバー: 12名</div>
+                </div>
+
+                <div class="team-card">
+                    <span class="team-tag">PVP</span>
+                    <div class="team-name">じゃんけんぽん</div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">
+                        すごい安定してそう。
+                    </p>
+                    <div style="margin-top: 15px; font-size: 0.8rem;">メンバー: 5名</div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <section>
+            <h2>ユーザー一覧</h2>
+            <div class="user-list">
+                <div class="user-item">
+                    <div class="user-avatar">SE</div>
+                    <div class="user-info">
+                        <div class="user-name">るあ <span class="online-dot"></span></div>
+                        <div class="user-meta">Team: Genesis (Leader) | Rank: Admin</div>
+                    </div>
+                    <button class="btn">プロフィール</button>
+                </div>
+
+                <div class="user-item">
+                    <div class="user-avatar">KR</div>
+                    <div class="user-info">
+                        <div class="user-name">Krypton_Client <span class="online-dot"></span></div>
+                        <div class="user-meta">Team: Night Raid | Rank: Player</div>
+                    </div>
+                    <button class="btn">プロフィール</button>
+                </div>
+
+                <div class="user-item">
+                    <div class="user-avatar">AN</div>
+                    <div class="user-info">
+                        <div class="user-name">Anon_Player</div>
+                        <div class="user-meta">Team: None | Rank: Player</div>
+                    </div>
+                    <button class="btn">プロフィール</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2026 No Logic SMP. NL SMP Project.
+    </footer>
+
+</body>
+</html>
